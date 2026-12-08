@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nur Aqmal Portfolio</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Universal readability: Warm off-white background reduces glare for all ages */
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-size: 16px;
+      line-height: 1.65;
+      transition: font-size 0.2s ease;
+    }
+
+    /* Optional Large Text Mode for effortless reading */
+    html.large-text {
+      font-size: 18px;
+    }
+
+    .accessible-card {
+      background-color: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .accessible-card:hover {
+      border-color: #1D4ED8;
+      box-shadow: 0 10px 24px -6px rgba(29, 78, 216, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .nav-btn {
+      min-height: 44px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.active {
+      background-color: #1E3A8A;
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+    }
+
+    .page-view {
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-blue-800 selection:text-white">
+
+  <!-- Universal High-Contrast Header -->
+  <header class="sticky top-0 z-40 bg-white border-b-2 border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+
+      <!-- Brand / Home Button -->
+      <button onclick="navigateTo('page-home')"
+        class="flex items-center gap-3 text-left focus:outline-none focus:ring-2 focus:ring-blue-700 rounded-xl p-1">
+        <span
+          class="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center text-base font-extrabold shadow-sm">
+          NA
+        </span>
+        <div>
+          <span class="font-heading text-lg sm:text-xl font-extrabold text-slate-900 block leading-none">Nur
+            Aqmal</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Links (Large Touch Targets) -->
+      <nav class="hidden lg:flex items-center gap-1.5" aria-label="Main Navigation">
+        <button onclick="navigateTo('page-home')" data-target="page-home"
+          class="nav-btn active px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">
+          1. Overview
+        </button>
+        <button onclick="navigateTo('page-experience')" data-target="page-experience"
+          class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">
+          2. Work & Projects
+        </button>
+        <button onclick="navigateTo('page-leadership')" data-target="page-leadership"
+          class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">
+          3. Leadership & Photos
+        </button>
+        <button onclick="navigateTo('page-awards')" data-target="page-awards"
+          class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">
+          4. Awards
+        </button>
+        <button onclick="navigateTo('page-contact')" data-target="page-contact"
+          class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">
+          5. Contact
+        </button>
+      </nav>
+
+      <!-- Accessibility Text Size Control + Mobile Menu Trigger -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTextSize()" id="textSizeBtn" title="Increase or reset text size for easier reading"
+          class="min-h-[44px] px-3.5 py-2 rounded-xl border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-blue-700">
+          <i data-lucide="type" class="w-4 h-4 text-blue-800"></i>
+          <span id="textSizeLabel">Text: Normal</span>
+        </button>
+
+        <button onclick="toggleMobileMenu()"
+          class="lg:hidden min-h-[44px] min-w-[44px] p-2.5 rounded-xl border-2 border-slate-300 bg-white text-slate-800 hover:bg-slate-100 flex items-center justify-center focus:outline-none"
+          aria-label="Open Navigation Menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile & Tablet Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
+      <button onclick="navigateTo('page-home'); toggleMobileMenu()" data-target="page-home"
+        class="nav-btn active block w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-800">
+        1. Overview & Skills
+      </button>
+      <button onclick="navigateTo('page-experience'); toggleMobileMenu()" data-target="page-experience"
+        class="nav-btn block w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-800">
+        2. Work Experience & Projects
+      </button>
+      <button onclick="navigateTo('page-leadership'); toggleMobileMenu()" data-target="page-leadership"
+        class="nav-btn block w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-800">
+        3. Leadership & Photo Galleries
+      </button>
+      <button onclick="navigateTo('page-awards'); toggleMobileMenu()" data-target="page-awards"
+        class="nav-btn block w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-800">
+        4. Awards & Certificates
+      </button>
+      <button onclick="navigateTo('page-contact'); toggleMobileMenu()" data-target="page-contact"
+        class="nav-btn block w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-800">
+        5. Contact Details
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- ==========================================
+         PAGE 1: OVERVIEW, PROGRESSION & SKILLS
+         ========================================== -->
+    <div id="page-home" class="page-view space-y-8">
+
+      <!-- Clear, Welcoming Hero Banner -->
+      <section class="accessible-card rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+          <!-- Profile Photo -->
+          <div class="flex-shrink-0 text-center">
+            <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1.5 bg-blue-900 shadow-md mx-auto">
+              <img src="images/NA.jpeg" onerror="this.onerror=null; this.src='images/NA.jpg';"
+                alt="Portrait of Nur Aqmal"
+                class="w-full h-full object-cover object-top rounded-full border-2 border-white bg-slate-100">
+            </div>
+            <div
+              class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-800"></i> Singapore
+            </div>
+          </div>
+
+          <!-- Introduction Text -->
+          <div class="flex-1 text-center md:text-left space-y-4">
+            <div
+              class="inline-block px-3.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 text-xs sm:text-sm font-bold">
+              Higher Nitec Graduate • IT Applications Development
+            </div>
+            <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Nur Aqmal Bin Ahmad Raudha
+            </h1>
+            <p class="text-slate-700 text-base leading-relaxed">
+              I am a fresh <strong>Higher Nitec in IT Applications Development</strong> graduate from <strong>ITE
+                College Central (Class of 2026)</strong> who enjoys building helpful software, supporting IT systems,
+              and leading teams. My early hands-on training in <strong>Mobile Web Applications (MWA)</strong> at Spectra
+              Secondary School gave me a strong head start in coding and user-friendly design.
+            </p>
+
+            <!-- Primary Clear Action Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-3 pt-2">
+              <button onclick="navigateTo('page-experience')"
+                class="min-h-[48px] px-6 py-3 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition-colors">
+                <span>View Work & Projects</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <button onclick="navigateTo('page-awards')"
+                class="min-h-[48px] px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border-2 border-slate-300 text-sm font-bold flex items-center justify-center gap-2 transition-colors">
+                <i data-lucide="award" class="w-4 h-4 text-amber-600"></i>
+                <span>See Awards & Certificates</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step-by-Step Education Journey -->
+      <section class="accessible-card rounded-3xl p-6 sm:p-8">
+        <div class="mb-6 border-b border-slate-200 pb-4">
+          <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900">My Learning Journey</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">How I progressed from secondary school web design to
+            full-stack development</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="inline-block px-2.5 py-1 rounded bg-slate-200 text-slate-900 text-xs font-bold mb-2">Secondary
+              3</span>
+            <h3 class="font-bold text-slate-900 text-base mb-2">Mobile Web Fundamentals</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Started coding early at Spectra Secondary School, learning how to build clean web pages using
+              <strong>HTML5</strong>, <strong>CSS3</strong>, and <strong>JavaScript</strong>.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="inline-block px-2.5 py-1 rounded bg-slate-200 text-slate-900 text-xs font-bold mb-2">Secondary
+              4</span>
+            <h3 class="font-bold text-slate-900 text-base mb-2">Animation & Connected IoT</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Created interactive animations in <strong>Adobe Animate</strong> and earned <strong>Grade 'A'
+                distinctions</strong> in both Mobile Web and Internet of Things (IoT).
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-blue-50 border-2 border-blue-200">
+            <span class="inline-block px-2.5 py-1 rounded bg-blue-900 text-white text-xs font-bold mb-2">Graduated
+              2026</span>
+            <h3 class="font-bold text-slate-900 text-base mb-2">Higher Nitec in IT Applications</h3>
+            <p class="text-sm text-slate-800 leading-relaxed">
+              Graduated from <strong>ITE College Central (2024–2026)</strong> with hands-on experience building database
+              systems (<strong>SQL</strong>), enterprise web apps (<strong>ASP.NET Core</strong>), and mobile apps
+              (<strong>Flutter</strong>).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Easy-to-Read Skills & Strengths -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="accessible-card p-6 sm:p-8 rounded-3xl">
+          <h3 class="font-heading text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-900 flex items-center justify-center">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+            </span>
+            Technical Skills
+          </h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span
+              class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 border border-slate-300 text-slate-900">HTML5
+              & CSS3</span>
+            <span
+              class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 border border-slate-300 text-slate-900">JavaScript</span>
+            <span
+              class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 border border-slate-300 text-slate-900">C#
+              & ASP.NET Core</span>
+            <span
+              class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 border border-slate-300 text-slate-900">SQL
+              Server & SQLite</span>
+            <span
+              class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 border border-slate-300 text-slate-900">Flutter
+              & Dart</span>
+            <span
+              class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 border border-slate-300 text-slate-900">Python
+              Scripting</span>
+            <span
+              class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 border border-slate-300 text-slate-900">Power
+              Apps & Automate</span>
+            <span
+              class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 border border-slate-300 text-slate-900">Git
+              & GitHub</span>
+          </div>
+        </div>
+
+        <div class="accessible-card p-6 sm:p-8 rounded-3xl">
+          <h3 class="font-heading text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-900 flex items-center justify-center">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </span>
+            Personal Strengths & Languages
+          </h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span
+              class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 border border-slate-300 text-slate-900">Team
+              Leadership</span>
+            <span
+              class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 border border-slate-300 text-slate-900">Fast
+              Learner & Adaptable</span>
+            <span
+              class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 border border-slate-300 text-slate-900">IT
+              Support & Troubleshooting</span>
+            <span
+              class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 border border-slate-300 text-slate-900">UAT
+              & SOP Documentation</span>
+            <span
+              class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-blue-50 border border-blue-300 text-blue-900">English
+              (Fluent)</span>
+            <span
+              class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-blue-50 border border-blue-300 text-blue-900">Malay
+              (Fluent)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Page Switcher for Easy Navigation -->
+      <div class="flex justify-end pt-2">
+        <button onclick="navigateTo('page-experience')"
+          class="min-h-[48px] px-6 py-3 rounded-xl bg-slate-900 hover:bg-blue-900 text-white text-sm font-bold flex items-center gap-2 transition-colors">
+          <span>Next: Work Experience & Projects</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE 2: INTERNSHIPS & FEATURED PROJECTS
+         ========================================== -->
+    <div id="page-experience" class="page-view hidden space-y-10">
+
+      <!-- Internships & Work Experience Folders Section -->
+      <section class="space-y-4">
+        <div
+          class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-extrabold mb-2">
+              <i data-lucide="briefcase" class="w-4 h-4"></i> Complete Work History
+            </span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900">Internships & Work Experience
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Tap any role folder below to view my responsibilities in
+              point form.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleAllJobs(true)"
+              class="min-h-[44px] px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors">
+              <i data-lucide="folder-open" class="w-4 h-4"></i> Open All
+            </button>
+            <button onclick="toggleAllJobs(false)"
+              class="min-h-[44px] px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors">
+              <i data-lucide="folder-closed" class="w-4 h-4"></i> Collapse All
+            </button>
+          </div>
+        </div>
+
+        <!-- JOB FOLDER 1: Fu Yu Corporation Limited -->
+        <div class="accessible-card rounded-3xl overflow-hidden">
+          <button onclick="toggleFolder('job-fuyu', 'chevron-fuyu')"
+            class="w-full p-5 sm:p-6 bg-white hover:bg-slate-50 flex items-center justify-between gap-4 text-left transition-colors focus:outline-none">
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-900 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="folder" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900">Fu Yu Corporation Limited
+                  </h3>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-blue-100 text-blue-900 text-xs font-bold">Sept 2025 – April
+                    2026</span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-blue-800 mt-0.5">IT Assistant Engineer • Engineering
+                  Internship</p>
+              </div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="chevron-down" id="chevron-fuyu"
+                class="w-5 h-5 text-slate-700 transition-transform duration-200 rotate-180"></i>
+            </div>
+          </button>
+
+          <div id="job-fuyu" class="p-6 sm:p-7 pt-4 border-t border-slate-100 bg-slate-50/50">
+            <ul class="space-y-3 text-base text-slate-700">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-800 flex-shrink-0 mt-1"></i>
+                <span><strong>IT Support:</strong> Provided daily hardware, software, and network helpdesk
+                  troubleshooting for corporate staff.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-800 flex-shrink-0 mt-1"></i>
+                <span><strong>Software Development:</strong> Built internal Power Apps workflows (Overseas Business
+                  Travel & VPN requests) and supported User Acceptance Testing (UAT).</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-800 flex-shrink-0 mt-1"></i>
+                <span><strong>Maintaining Internal Documents:</strong> Authored and updated Standard Operating
+                  Procedures (SOPs), UAT logs, and IT asset documentation.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- JOB FOLDER 2: MMT X Gastrobeats -->
+        <div class="accessible-card rounded-3xl overflow-hidden">
+          <button onclick="toggleFolder('job-gastrobeats', 'chevron-gastrobeats')"
+            class="w-full p-5 sm:p-6 bg-white hover:bg-slate-50 flex items-center justify-between gap-4 text-left transition-colors focus:outline-none">
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-800 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="folder" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900">MMT X Gastrobeats</h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold">April
+                    2025 – June 2025</span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-rose-800 mt-0.5">Booth Staff (Coca-Cola) • Event
+                  Operations</p>
+              </div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="chevron-down" id="chevron-gastrobeats"
+                class="w-5 h-5 text-slate-700 transition-transform duration-200"></i>
+            </div>
+          </button>
+
+          <div id="job-gastrobeats" class="hidden p-6 sm:p-7 pt-4 border-t border-slate-100 bg-slate-50/50">
+            <ul class="space-y-3 text-base text-slate-700">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-rose-700 flex-shrink-0 mt-1"></i>
+                <span><strong>Photo Booth:</strong> Operated the event photo booth experience and assisted festival
+                  guests with capturing memories.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-rose-700 flex-shrink-0 mt-1"></i>
+                <span><strong>Redemption Booth:</strong> Managed prize redemptions, verified customer eligibility, and
+                  tracked booth inventory.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-rose-700 flex-shrink-0 mt-1"></i>
+                <span><strong>Explaining Booth:</strong> Actively engaged visitors to explain interactive booth
+                  activities and brand promotions clearly.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- JOB FOLDER 3: Outdoor Venture Pte Ltd -->
+        <div class="accessible-card rounded-3xl overflow-hidden">
+          <button onclick="toggleFolder('job-outdoor', 'chevron-outdoor')"
+            class="w-full p-5 sm:p-6 bg-white hover:bg-slate-50 flex items-center justify-between gap-4 text-left transition-colors focus:outline-none">
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-900 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="folder" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900">Outdoor Venture Pte Ltd</h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold">Jan
+                    2025 – Feb 2025</span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-emerald-800 mt-0.5">Retail Associate • Customer & Store
+                  Operations</p>
+              </div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="chevron-down" id="chevron-outdoor"
+                class="w-5 h-5 text-slate-700 transition-transform duration-200"></i>
+            </div>
+          </button>
+
+          <div id="job-outdoor" class="hidden p-6 sm:p-7 pt-4 border-t border-slate-100 bg-slate-50/50">
+            <ul class="space-y-3 text-base text-slate-700">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-800 flex-shrink-0 mt-1"></i>
+                <span><strong>Cashier:</strong> Processed customer purchases accurately at the point-of-sale counter and
+                  handled daily transactions.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-800 flex-shrink-0 mt-1"></i>
+                <span><strong>Product Knowledge:</strong> Maintained thorough knowledge of outdoor gear and apparel
+                  items to recommend suitable products.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-800 flex-shrink-0 mt-1"></i>
+                <span><strong>Attending to Customers:</strong> Assisted shoppers on the retail floor, answered
+                  inquiries, and ensured a welcoming store experience.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- JOB FOLDER 4: Lukumades Singapore -->
+        <div class="accessible-card rounded-3xl overflow-hidden">
+          <button onclick="toggleFolder('job-lukumades', 'chevron-lukumades')"
+            class="w-full p-5 sm:p-6 bg-white hover:bg-slate-50 flex items-center justify-between gap-4 text-left transition-colors focus:outline-none">
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-900 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="folder" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900">Lukumades Singapore</h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold">Jan
+                    2025 – Feb 2025</span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-amber-800 mt-0.5">Cafe Worker • Food & Beverage Service
+                </p>
+              </div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="chevron-down" id="chevron-lukumades"
+                class="w-5 h-5 text-slate-700 transition-transform duration-200"></i>
+            </div>
+          </button>
+
+          <div id="job-lukumades" class="hidden p-6 sm:p-7 pt-4 border-t border-slate-100 bg-slate-50/50">
+            <ul class="space-y-3 text-base text-slate-700">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-800 flex-shrink-0 mt-1"></i>
+                <span><strong>Cashier:</strong> Handled customer orders, payments, and queue management during busy cafe
+                  hours.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-800 flex-shrink-0 mt-1"></i>
+                <span><strong>Coffee Making:</strong> Prepared espresso-based beverages and specialty drinks to cafe
+                  quality standards.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-800 flex-shrink-0 mt-1"></i>
+                <span><strong>Greek Donuts Making:</strong> Prepared, fried, and garnished fresh Greek donuts while
+                  adhering to WSQ food hygiene standards.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- JOB FOLDER 5: McDonald's -->
+        <div class="accessible-card rounded-3xl overflow-hidden">
+          <button onclick="toggleFolder('job-mcd', 'chevron-mcd')"
+            class="w-full p-5 sm:p-6 bg-white hover:bg-slate-50 flex items-center justify-between gap-4 text-left transition-colors focus:outline-none">
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-yellow-100 text-yellow-900 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="folder" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900">McDonald's</h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold">February
+                    2024</span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-yellow-800 mt-0.5">Adhoc Service Crew • Fast-Paced F&B
+                  Operations</p>
+              </div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="chevron-down" id="chevron-mcd"
+                class="w-5 h-5 text-slate-700 transition-transform duration-200"></i>
+            </div>
+          </button>
+
+          <div id="job-mcd" class="hidden p-6 sm:p-7 pt-4 border-t border-slate-100 bg-slate-50/50">
+            <ul class="space-y-3 text-base text-slate-700">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-yellow-700 flex-shrink-0 mt-1"></i>
+                <span><strong>Cashier:</strong> Took customer orders accurately and processed cashless and cash
+                  transactions efficiently.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-yellow-700 flex-shrink-0 mt-1"></i>
+                <span><strong>Server:</strong> Delivered freshly prepared meals to dine-in guests and maintained dining
+                  area cleanliness.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-yellow-700 flex-shrink-0 mt-1"></i>
+                <span><strong>Food Caller:</strong> Coordinated order assembly between kitchen and front-counter teams
+                  for timely service.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- JOB FOLDER 6: SUTD -->
+        <div class="accessible-card rounded-3xl overflow-hidden">
+          <button onclick="toggleFolder('job-sutd', 'chevron-sutd')"
+            class="w-full p-5 sm:p-6 bg-white hover:bg-slate-50 flex items-center justify-between gap-4 text-left transition-colors focus:outline-none">
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-900 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="folder" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900">Singapore University of
+                    Technology and Design (SUTD)</h3>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-900 text-xs font-bold">Nov 2022 – Dec
+                    2022</span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-indigo-800 mt-0.5">Intern (3 Weeks) • Cybersecurity &
+                  Prototyping</p>
+              </div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="chevron-down" id="chevron-sutd"
+                class="w-5 h-5 text-slate-700 transition-transform duration-200"></i>
+            </div>
+          </button>
+
+          <div id="job-sutd" class="hidden p-6 sm:p-7 pt-4 border-t border-slate-100 bg-slate-50/50">
+            <ul class="space-y-3 text-base text-slate-700">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-800 flex-shrink-0 mt-1"></i>
+                <span><strong>Basic Python:</strong> Wrote foundational Python scripts to support lab automation and
+                  prototype testing.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-800 flex-shrink-0 mt-1"></i>
+                <span><strong>Learn Basic CyberSecurity:</strong> Acquired core network security and threat detection
+                  concepts in a university lab setting.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-800 flex-shrink-0 mt-1"></i>
+                <span><strong>Critical Infrastructure Defense Prototype:</strong> Contributed to building and testing a
+                  prototype defending operational systems against intrusions.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Technical Projects -->
+      <section>
+        <div class="mb-6">
+          <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900">Featured Technical Projects</h2>
+          <p class="text-slate-600 text-base mt-1">Websites, mobile apps, and IoT systems built during my coursework</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="accessible-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-3 py-1 text-xs font-bold rounded-lg bg-blue-100 text-blue-900">Enterprise Web</span>
+                <span class="px-3 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-800">ASP.NET Core •
+                  SQL</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900 mb-2">Training Room Booking & BakeryShop Portals</h3>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+                Full-stack web applications backed by SQL Server and hosted on IIS, featuring user login permissions,
+                room scheduling, and database management.
+              </p>
+            </div>
+            <span class="text-xs font-bold text-blue-800 pt-3 border-t border-slate-100">Higher Nitec Application
+              Development</span>
+          </div>
+
+          <div class="accessible-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-3 py-1 text-xs font-bold rounded-lg bg-emerald-100 text-emerald-900">Mobile App</span>
+                <span class="px-3 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-800">Flutter • Dart •
+                  SQLite</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900 mb-2">FitDiary Mobile Fitness & Nutrition Tracker</h3>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+                Android mobile application built in Flutter with local SQLite storage to record daily meals, track
+                calories, monitor water intake, and view progress charts.
+              </p>
+            </div>
+            <span class="text-xs font-bold text-emerald-800 pt-3 border-t border-slate-100">Mobile Application
+              Development</span>
+          </div>
+
+          <div class="accessible-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-3 py-1 text-xs font-bold rounded-lg bg-purple-100 text-purple-900">Community Tech</span>
+                <span class="px-3 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-800">Firebase •
+                  Multilingual</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900 mb-2">SilverPulse Senior Wellbeing Portal</h3>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+                Built a multilingual senior wellbeing alert portal (English, Chinese, Malay, Tamil) with real-time
+                caregiver check-in alerts powered by Firebase.
+              </p>
+            </div>
+            <span class="text-xs font-bold text-purple-800 pt-3 border-t border-slate-100">Hackathon & Competition
+              Prototype</span>
+          </div>
+
+          <div class="accessible-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-3 py-1 text-xs font-bold rounded-lg bg-amber-100 text-amber-900">IoT & Web</span>
+                <span class="px-3 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-800">Grade A
+                  Distinction</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900 mb-2">Smart IoT & Mobile Web Systems</h3>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+                Interactive mobile web dashboards and connected Internet of Things (IoT) sensor applications developed
+                during ITE Subject Skills coursework.
+              </p>
+            </div>
+            <span class="text-xs font-bold text-amber-800 pt-3 border-t border-slate-100">Certified via ITE Subject
+              Skills</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Page Switcher -->
+      <div class="flex flex-wrap justify-between gap-3 pt-2">
+        <button onclick="navigateTo('page-home')"
+          class="min-h-[48px] px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border-2 border-slate-300 text-sm font-bold flex items-center gap-2">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Overview
+        </button>
+        <button onclick="navigateTo('page-leadership')"
+          class="min-h-[48px] px-6 py-3 rounded-xl bg-slate-900 hover:bg-blue-900 text-white text-sm font-bold flex items-center gap-2">
+          <span>Next: Leadership & Photos</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE 3: LEADERSHIP, SERVICE & CCA GALLERIES
+         ========================================== -->
+    <div id="page-leadership" class="page-view hidden space-y-8">
+      <div>
+        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900">Leadership, Community & Sports</h2>
+        <p class="text-slate-600 text-base mt-1">Tap either photo card below to open and browse through the full photo
+          galleries</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Indonesia Overseas Trip -->
+        <div class="accessible-card rounded-3xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-64 bg-slate-200 overflow-hidden relative group cursor-pointer border-b-2 border-slate-200"
+              onclick="openGallery('indo')">
+              <img src="images/indo-trip.jpg" onerror="this.onerror=null; this.src='images/indo-trip.jpeg';"
+                alt="Overseas Community Project in Jakarta, Indonesia"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <div
+                class="absolute bottom-3 right-3 px-3.5 py-1.5 bg-slate-900/90 rounded-xl text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md">
+                <i data-lucide="images" class="w-4 h-4 text-cyan-300"></i> View 4 Photos
+              </div>
+            </div>
+            <div class="p-6 sm:p-7">
+              <span class="inline-block px-3 py-1 rounded-lg bg-blue-100 text-blue-900 text-xs font-bold mb-2">Overseas
+                Service Mission</span>
+              <h3 class="text-xl font-extrabold text-slate-900 mb-1">Project Leader in Jakarta, Indonesia</h3>
+              <p class="text-sm font-semibold text-blue-800 mb-3">Rumah Tahfidz Assakinah • 7-Day Program</p>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Led a student team to clean, reorganize, and redesign a community school library. Managed task
+                delegation, coordinated local logistics, and adapted smoothly across language and cultural differences.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-slate-100">
+            <button onclick="openGallery('indo')"
+              class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="maximize-2" class="w-4 h-4"></i> Open Indonesia Photo Gallery (4 Photos)
+            </button>
+          </div>
+        </div>
+
+        <!-- Floorball Captaincy -->
+        <div class="accessible-card rounded-3xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-64 bg-slate-200 overflow-hidden relative group cursor-pointer border-b-2 border-slate-200"
+              onclick="openGallery('floorball')">
+              <img src="images/spectraflb.jpeg" onerror="this.onerror=null; this.src='images/spectraflb.jpg';"
+                alt="Floorball CCA Captaincy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <div
+                class="absolute bottom-3 right-3 px-3.5 py-1.5 bg-slate-900/90 rounded-xl text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md">
+                <i data-lucide="images" class="w-4 h-4 text-amber-300"></i> View 3 Photos
+              </div>
+            </div>
+            <div class="p-6 sm:p-7">
+              <span class="inline-block px-3 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold mb-2">Sports
+                Captaincy</span>
+              <h3 class="text-xl font-extrabold text-slate-900 mb-1">Floorball CCA Captain & Representative</h3>
+              <p class="text-sm font-semibold text-amber-800 mb-3">NSG B Division (2022 & 2023) • ITE Central Team 2</p>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Captained Spectra Secondary's National School Games squad, represented ITE College Central Team 2,
+                officiated at Reignite 3v3 tournaments, and earned the Peter Lim Scholarship for sports excellence.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-slate-100">
+            <button onclick="openGallery('floorball')"
+              class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="maximize-2" class="w-4 h-4"></i> Open Floorball Photo Gallery (3 Photos)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Local Community Volunteering -->
+      <section class="accessible-card rounded-3xl p-6 sm:p-8">
+        <h3 class="font-heading text-xl font-extrabold text-slate-900 mb-4">Local Community Volunteering (Values in
+          Action)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-slate-900 text-base mb-1.5">CNY VIA – Spectra Spreads Good</h4>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Distributed festive food rations to neighborhood residents in need and spent time engaging with families
+              to strengthen community support.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-slate-900 text-base mb-1.5">Grocery Shopping with Seniors</h4>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Accompanied elderly residents at Marsiling Mall to assist with grocery selection on a $50 budget while
+              providing friendly companionship.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Page Switcher -->
+      <div class="flex flex-wrap justify-between gap-3 pt-2">
+        <button onclick="navigateTo('page-experience')"
+          class="min-h-[48px] px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border-2 border-slate-300 text-sm font-bold flex items-center gap-2">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Work & Projects
+        </button>
+        <button onclick="navigateTo('page-awards')"
+          class="min-h-[48px] px-6 py-3 rounded-xl bg-slate-900 hover:bg-blue-900 text-white text-sm font-bold flex items-center gap-2">
+          <span>Next: View Awards & Certificates</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE 4: ALL VERIFIED AWARDS & CERTS (YEAR FOLDERS)
+         ========================================== -->
+    <div id="page-awards" class="page-view hidden space-y-6">
+      <!-- Header & View Controls -->
+      <div
+        class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold mb-2">
+            <i data-lucide="folder-open" class="w-4 h-4"></i> Organized by Year
+          </span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900">Awards & Certifications</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">Tap any year folder below to view the achievements earned
+            that year.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="toggleAllFolders(true)"
+            class="min-h-[44px] px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors">
+            <i data-lucide="folder-open" class="w-4 h-4"></i> Open All Folders
+          </button>
+          <button onclick="toggleAllFolders(false)"
+            class="min-h-[44px] px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors">
+            <i data-lucide="folder-closed" class="w-4 h-4"></i> Collapse All
+          </button>
+        </div>
+      </div>
+
+      <!-- FOLDER 1: 2026 -->
+      <div class="accessible-card rounded-3xl overflow-hidden">
+        <button onclick="toggleFolder('folder-2026', 'chevron-2026')"
+          class="w-full p-5 sm:p-6 bg-white hover:bg-slate-50 flex items-center justify-between gap-4 text-left transition-colors focus:outline-none">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-800 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="folder" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900">2026 Achievements</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Huawei ICT Academy (Search & AI) & PropNex Education
+                Award</p>
+            </div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="chevron-down" id="chevron-2026"
+              class="w-5 h-5 text-slate-700 transition-transform duration-200 rotate-180"></i>
+          </div>
+        </button>
+
+        <div id="folder-2026" class="p-5 sm:p-6 pt-2 border-t border-slate-100 bg-slate-50/50">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Huawei ICT Academy: Search and AI -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/search&ai.jpeg', 'Huawei ICT Academy – Search and AI Certification')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/search&ai.jpeg" alt="Huawei ICT Academy Search and AI"
+                  class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-rose-700">2026 • Huawei ICT Academy</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">Search and AI</h4>
+                <p class="text-sm text-slate-600 mt-1">Certificate of Completion in Search and AI study & examination.
+                </p>
+              </div>
+            </div>
+
+            <!-- PropNex Education Award -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/propnex.jpeg', 'PropNex Education Award')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/propnex.jpeg" alt="PropNex Education Award" class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-blue-800">2026 • PropNex Foundation</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">PropNex Education Award</h4>
+                <p class="text-sm text-slate-600 mt-1">Recognized for resilience and potential in the ITE category.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOLDER 2: 2025 -->
+      <div class="accessible-card rounded-3xl overflow-hidden">
+        <button onclick="toggleFolder('folder-2025', 'chevron-2025')"
+          class="w-full p-5 sm:p-6 bg-white hover:bg-slate-50 flex items-center justify-between gap-4 text-left transition-colors focus:outline-none">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-900 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="folder" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900">2025 Achievements</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Edusave Good Progress Award (ITE College Central)</p>
+            </div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="chevron-down" id="chevron-2025"
+              class="w-5 h-5 text-slate-700 transition-transform duration-200"></i>
+          </div>
+        </button>
+
+        <div id="folder-2025" class="hidden p-5 sm:p-6 pt-2 border-t border-slate-100 bg-slate-50/50">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Edusave Good Progress 2025 -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/edusave2025.jpeg', 'Edusave Good Progress Award 2025')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/edusave2025.jpeg" alt="Edusave 2025" class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-blue-800">2025 • Ministry of Education</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">Edusave Good Progress Award</h4>
+                <p class="text-sm text-slate-600 mt-1">Academic improvement and good conduct at ITE College Central.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOLDER 3: 2023 -->
+      <div class="accessible-card rounded-3xl overflow-hidden">
+        <button onclick="toggleFolder('folder-2023', 'chevron-2023')"
+          class="w-full p-5 sm:p-6 bg-white hover:bg-slate-50 flex items-center justify-between gap-4 text-left transition-colors focus:outline-none">
+          <div class="flex items-center gap-4">
+            <div
+              class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-900 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="folder" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900">2023 Achievements</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Edusave Character, Academic, Skills, Merit Bursary,
+                ITE ISS & Robotics Finalist</p>
+            </div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="chevron-down" id="chevron-2023"
+              class="w-5 h-5 text-slate-700 transition-transform duration-200"></i>
+          </div>
+        </button>
+
+        <div id="folder-2023" class="hidden p-5 sm:p-6 pt-2 border-t border-slate-100 bg-slate-50/50">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Edusave Character 2023 -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/edusave2023character.jpeg', 'Edusave Character Award 2023')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/edusave2023character.jpeg" alt="Edusave Character 2023"
+                  class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-emerald-800">2023 • Ministry of Education</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">Edusave Character Award</h4>
+                <p class="text-sm text-slate-600 mt-1">Exemplary character and outstanding personal qualities.</p>
+              </div>
+            </div>
+
+            <!-- Edusave Academic 2023 -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/edusave2023academic.jpeg', 'Edusave Academic Achievement 2023')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/edusave2023academic.jpeg" alt="Edusave Academic 2023"
+                  class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-blue-800">2023 • Ministry of Education</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">Academic Achievement Award</h4>
+                <p class="text-sm text-slate-600 mt-1">Good academic performance and conduct in Secondary 4.</p>
+              </div>
+            </div>
+
+            <!-- Edusave Skills 2023 -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/edusave2023skills.jpeg', 'Edusave Skills Award 2023')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/edusave2023skills.jpeg" alt="Edusave Skills 2023" class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-purple-800">2023 • MOE & ITE</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">Edusave Skills Award (ISS)</h4>
+                <p class="text-sm text-slate-600 mt-1">Excellent professional and soft skills in ITE Subject Skills.</p>
+              </div>
+            </div>
+
+            <!-- Edusave Merit 2023 -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/edusave2023merit.jpeg', 'Edusave Merit Bursary 2023')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/edusave2023merit.jpeg" alt="Edusave Merit 2023" class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-indigo-800">2023 • MOE & PA</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">Edusave Merit Bursary</h4>
+                <p class="text-sm text-slate-600 mt-1">Good academic standing and conduct at Spectra Secondary.</p>
+              </div>
+            </div>
+
+            <!-- ITE Skills Subject Certificate -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/ISSCert.jpeg', 'ITE Skills Subject Certificate (ISS)')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/ISSCert.jpeg" alt="ISS Cert" class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-emerald-800">2023 • ITE Singapore</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">ITE Skills Subject Certificate</h4>
+                <p class="text-sm text-slate-600 mt-1">Grade 'A' in IoT Applications & Mobile Web Applications.</p>
+              </div>
+            </div>
+
+            <!-- Ignite Finalist -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/Ignite(Finalist).jpeg', 'Ignite Skills Mobile Robot Challenge (Finalist)')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/Ignite(Finalist).jpeg" alt="Ignite Finalist" class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-cyan-800">2023 • ITE ignITE Skills</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">Mobile Robot Challenge (Finalist)</h4>
+                <p class="text-sm text-slate-600 mt-1">Finalist in robotics programming and hardware engineering.</p>
+              </div>
+            </div>
+
+            <!-- Ignite Participation -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/Ignite(Participation).jpeg', 'Ignite Skills Mobile Robot Challenge (Participation)')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/Ignite(Participation).jpeg" alt="Ignite Participation"
+                  class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-cyan-800">2023 • ITE ignITE Skills</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">Mobile Robot Challenge (Participant)</h4>
+                <p class="text-sm text-slate-600 mt-1">Represented Spectra Secondary School in mobile robotics.</p>
+              </div>
+            </div>
+
+            <!-- SOTM May 2023 -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/SOTM(4-6).jpeg', 'Student of the Month (May 2023)')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/SOTM(4-6).jpeg" alt="SOTM S4-6" class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-blue-800">May 2023 • Spectra S4-6</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">Student of the Month</h4>
+                <p class="text-sm text-slate-600 mt-1">Consistent leadership and dedication in Secondary 4.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOLDER 4: 2022 -->
+      <div class="accessible-card rounded-3xl overflow-hidden">
+        <button onclick="toggleFolder('folder-2022', 'chevron-2022')"
+          class="w-full p-5 sm:p-6 bg-white hover:bg-slate-50 flex items-center justify-between gap-4 text-left transition-colors focus:outline-none">
+          <div class="flex items-center gap-4">
+            <div
+              class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-900 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="folder" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900">2022 Achievements</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Edusave EAGLES, Peter Lim Scholarship, Classmate of
+                the Year & WSQ Hygiene</p>
+            </div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="chevron-down" id="chevron-2022"
+              class="w-5 h-5 text-slate-700 transition-transform duration-200"></i>
+          </div>
+        </button>
+
+        <div id="folder-2022" class="hidden p-5 sm:p-6 pt-2 border-t border-slate-100 bg-slate-50/50">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Edusave EAGLES 2022 -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/edusave2022.jpeg', 'Edusave EAGLES Award 2022')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/edusave2022.jpeg" alt="Edusave EAGLES 2022" class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-amber-800">2022 • MOE & PA</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">Edusave EAGLES Award</h4>
+                <p class="text-sm text-slate-600 mt-1">Leadership qualities, community service, and CCA excellence.</p>
+              </div>
+            </div>
+
+            <!-- Peter Lim Scholarship 2022 -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/PeterLim.jpeg', 'Peter Lim Scholarship 2022')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/PeterLim.jpeg" alt="Peter Lim Scholarship" class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-amber-800">2022 • Singapore Olympic Foundation</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">Peter Lim Scholarship (Floorball)</h4>
+                <p class="text-sm text-slate-600 mt-1">Awarded for sports excellence in competitive floorball.</p>
+              </div>
+            </div>
+
+            <!-- Classmate of the Year 2022 -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/COTY.jpeg', 'Classmate of the Year 2022')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/COTY.jpeg" alt="Classmate of the Year" class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-pink-800">2022 • Spectra Secondary</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">Classmate of the Year</h4>
+                <p class="text-sm text-slate-600 mt-1">Peer-voted recognition for class leadership and support.</p>
+              </div>
+            </div>
+
+            <!-- WSQ Food Hygiene -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/Food-Hygiene.jpeg', 'WSQ Food Safety & Hygiene-1')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/Food-Hygiene.jpeg" alt="Food Hygiene Cert" class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-slate-700">2022 • SkillsFuture Singapore</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">WSQ Food Safety & Hygiene-1</h4>
+                <p class="text-sm text-slate-600 mt-1">Statement of Attainment certified with Singapore Food Agency.</p>
+              </div>
+            </div>
+
+            <!-- SOTM Aug 2022 -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/SOTM(3-6).jpeg', 'Student of the Month (August 2022)')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/SOTM(3-6).jpeg" alt="SOTM S3-6" class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-blue-800">Aug 2022 • Spectra S3-6</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">Student of the Month</h4>
+                <p class="text-sm text-slate-600 mt-1">Leading peers during Service Learning Project initiatives.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOLDER 5: 2021 -->
+      <div class="accessible-card rounded-3xl overflow-hidden">
+        <button onclick="toggleFolder('folder-2021', 'chevron-2021')"
+          class="w-full p-5 sm:p-6 bg-white hover:bg-slate-50 flex items-center justify-between gap-4 text-left transition-colors focus:outline-none">
+          <div class="flex items-center gap-4">
+            <div
+              class="w-12 h-12 rounded-2xl bg-slate-200 text-slate-800 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="folder" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900">2021 Achievements</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Student of the Month (Spectra Secondary School)</p>
+            </div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="chevron-down" id="chevron-2021"
+              class="w-5 h-5 text-slate-700 transition-transform duration-200"></i>
+          </div>
+        </button>
+
+        <div id="folder-2021" class="hidden p-5 sm:p-6 pt-2 border-t border-slate-100 bg-slate-50/50">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- SOTM Feb 2021 -->
+            <div class="accessible-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
+              onclick="openSingleImageModal('images/SOTM(2-6).jpeg', 'Student of the Month (February 2021)')">
+              <div class="aspect-[4/3] bg-slate-100 p-3 flex items-center justify-center border-b border-slate-200">
+                <img src="images/SOTM(2-6).jpeg" alt="SOTM S2-6" class="w-full h-full object-contain">
+              </div>
+              <div class="p-5 flex-1">
+                <span class="text-xs font-bold text-blue-800">Feb 2021 • Spectra S2-6</span>
+                <h4 class="text-base font-extrabold text-slate-900 mt-1">Student of the Month</h4>
+                <p class="text-sm text-slate-600 mt-1">Role model as English subject representative.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Page Switcher -->
+      <div class="flex flex-wrap justify-between gap-3 pt-4">
+        <button onclick="navigateTo('page-leadership')"
+          class="min-h-[48px] px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border-2 border-slate-300 text-sm font-bold flex items-center gap-2">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Leadership
+        </button>
+        <button onclick="navigateTo('page-contact')"
+          class="min-h-[48px] px-6 py-3 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-sm font-bold flex items-center gap-2">
+          <span>Next: Contact Details</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE 5: CONTACT PAGE
+         ========================================== -->
+    <div id="page-contact" class="page-view hidden">
+      <div class="accessible-card rounded-3xl p-8 sm:p-12 text-center max-w-2xl mx-auto">
+        <div class="w-16 h-16 rounded-2xl bg-blue-100 text-blue-900 flex items-center justify-center mx-auto mb-5">
+          <i data-lucide="mail-open" class="w-8 h-8"></i>
+        </div>
+        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">Contact Nur Aqmal</h2>
+        <p class="text-slate-700 text-base mb-8 leading-relaxed">
+          Thank you for reviewing my portfolio. As a fresh Higher Nitec graduate, I welcome opportunities for full-time
+          junior IT roles, software development positions, and team collaborations.
+        </p>
+
+        <div class="space-y-4 text-left max-w-md mx-auto mb-8">
+          <a href="mailto:meloab222@gmail.com"
+            class="min-h-[64px] flex items-center justify-between p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 hover:border-blue-800 hover:bg-blue-50 transition-all group">
+            <div class="flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center flex-shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <span class="text-xs text-slate-500 block font-bold uppercase tracking-wide">Email Address</span>
+                <span
+                  class="text-base font-extrabold text-slate-900 group-hover:text-blue-900">meloab222@gmail.com</span>
+              </div>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 text-slate-500 group-hover:text-blue-900"></i>
+          </a>
+
+          <a href="tel:+6588756237"
+            class="min-h-[64px] flex items-center justify-between p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 hover:border-blue-800 hover:bg-blue-50 transition-all group">
+            <div class="flex items-center gap-3.5">
+              <span
+                class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center flex-shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <span class="text-xs text-slate-500 block font-bold uppercase tracking-wide">Phone / WhatsApp</span>
+                <span class="text-base font-extrabold text-slate-900 group-hover:text-blue-900">+65 8875 6237</span>
+              </div>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 text-slate-500 group-hover:text-blue-900"></i>
+          </a>
+        </div>
+
+        <button onclick="navigateTo('page-home')"
+          class="min-h-[44px] px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-bold text-slate-800 transition-colors">
+          ← Return to Overview Page
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Accessible Footer -->
+  <footer class="border-t-2 border-slate-200 bg-white py-6 mt-auto">
+    <div
+      class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-center text-sm text-slate-600 font-medium">
+      <p>© Nur Aqmal Bin Ahmad Raudha</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Lightbox Modal with Large Controls -->
+  <div id="certModal"
+    class="fixed inset-0 bg-slate-900/85 z-50 hidden items-center justify-center p-3 sm:p-6 backdrop-blur-sm"
+    onclick="closeModal()">
+    <div
+      class="bg-white rounded-3xl w-full max-w-4xl p-4 sm:p-6 shadow-2xl relative flex flex-col border-2 border-slate-300"
+      onclick="event.stopPropagation()">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
+        <div class="flex items-center gap-2.5">
+          <h4 id="modalTitle" class="font-heading font-extrabold text-slate-900 text-base sm:text-lg line-clamp-1">
+            Preview</h4>
+          <span id="modalCounter"
+            class="hidden text-xs font-extrabold px-3 py-1 rounded-full bg-blue-100 text-blue-900"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="rotateModalImage()"
+            class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-900 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+            <i data-lucide="rotate-cw" class="w-4 h-4"></i> Rotate 90°
+          </button>
+          <button onclick="closeModal()"
+            class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 text-xs sm:text-sm font-bold flex items-center gap-1">
+            <i data-lucide="x" class="w-4 h-4"></i> Close
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="relative min-h-[280px] max-h-[75vh] overflow-hidden flex items-center justify-center bg-slate-100 rounded-2xl p-2 sm:p-4">
+        <button id="prevBtn" onclick="prevImage()" aria-label="Previous Photo"
+          class="absolute left-3 z-10 w-12 h-12 rounded-full bg-white hover:bg-blue-50 text-slate-900 border-2 border-slate-300 shadow-lg flex items-center justify-center hidden">
+          <i data-lucide="chevron-left" class="w-7 h-7"></i>
+        </button>
+        <img id="modalImg" src="" alt="Enlarged Preview"
+          class="max-h-[68vh] w-auto rounded-xl shadow-sm object-contain transition-transform duration-200">
+        <button id="nextBtn" onclick="nextImage()" aria-label="Next Photo"
+          class="absolute right-3 z-10 w-12 h-12 rounded-full bg-white hover:bg-blue-50 text-slate-900 border-2 border-slate-300 shadow-lg flex items-center justify-center hidden">
+          <i data-lucide="chevron-right" class="w-7 h-7"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Text Size Accessibility Toggle (Normal vs Large)
+    let isLargeText = false;
+    function toggleTextSize() {
+      isLargeText = !isLargeText;
+      document.documentElement.classList.toggle('large-text', isLargeText);
+      document.getElementById('textSizeLabel').innerText = isLargeText ? 'Text: Large' : 'Text: Normal';
+    }
+
+    // Multi-Page View Router
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach(page => {
+        page.classList.add('hidden');
+      });
+      const targetPage = document.getElementById(pageId);
+      if (targetPage) {
+        targetPage.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(link => {
+        if (link.dataset.target === pageId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // Toggle Individual Year or Job Folder
+    function toggleFolder(folderId, chevronId) {
+      const folder = document.getElementById(folderId);
+      const chevron = document.getElementById(chevronId);
+      if (!folder) return;
+
+      const isHidden = folder.classList.contains('hidden');
+      if (isHidden) {
+        folder.classList.remove('hidden');
+        if (chevron) chevron.classList.add('rotate-180');
+      } else {
+        folder.classList.add('hidden');
+        if (chevron) chevron.classList.remove('rotate-180');
+      }
+    }
+
+    // Open or Collapse All Year Folders at Once
+    function toggleAllFolders(openAll) {
+      const years = ['2026', '2025', '2023', '2022', '2021'];
+      years.forEach(yr => {
+        const folder = document.getElementById(`folder-${yr}`);
+        const chevron = document.getElementById(`chevron-${yr}`);
+        if (!folder) return;
+
+        if (openAll) {
+          folder.classList.remove('hidden');
+          if (chevron) chevron.classList.add('rotate-180');
+        } else {
+          folder.classList.add('hidden');
+          if (chevron) chevron.classList.remove('rotate-180');
+        }
+      });
+    }
+
+    // Open or Collapse All Job Folders at Once
+    function toggleAllJobs(openAll) {
+      const jobs = ['fuyu', 'gastrobeats', 'outdoor', 'lukumades', 'mcd', 'sutd'];
+      jobs.forEach(job => {
+        const folder = document.getElementById(`job-${job}`);
+        const chevron = document.getElementById(`chevron-${job}`);
+        if (!folder) return;
+
+        if (openAll) {
+          folder.classList.remove('hidden');
+          if (chevron) chevron.classList.add('rotate-180');
+        } else {
+          folder.classList.add('hidden');
+          if (chevron) chevron.classList.remove('rotate-180');
+        }
+      });
+    }
+
+    // Photo Galleries Data
+    const galleries = {
+      indo: {
+        title: "Overseas Community Project – Jakarta, Indonesia",
+        images: [
+          "images/indo-trip.jpg",
+          "images/indo-trip2.jpg",
+          "images/indo-trip3.jpg",
+          "images/indo-trip4.jpg"
+        ]
+      },
+      floorball: {
+        title: "Floorball CCA – Spectra Captaincy & ITE Team 2",
+        images: [
+          "images/spectraflb.jpeg",
+          "images/iteflb.jpeg",
+          "images/team2.jpeg"
+        ]
+      }
+    };
+
+    let activeGallery = [];
+    let activeGalleryTitle = "";
+    let currentIndex = 0;
+    let currentRotation = 0;
+
+    function openSingleImageModal(imageSrc, title) {
+      activeGallery = [imageSrc];
+      activeGalleryTitle = title;
+      currentIndex = 0;
+      openPopup();
+    }
+
+    function openGallery(key) {
+      const g = galleries[key];
+      if (!g) return;
+      activeGallery = g.images;
+      activeGalleryTitle = g.title;
+      currentIndex = 0;
+      openPopup();
+    }
+
+    function openPopup() {
+      const modal = document.getElementById('certModal');
+      updateModalDisplay();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateModalDisplay() {
+      const modalImg = document.getElementById('modalImg');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalCounter = document.getElementById('modalCounter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      currentRotation = 0;
+      modalImg.style.transform = 'rotate(0deg)';
+
+      let retryCount = 0;
+      modalImg.onerror = function () {
+        retryCount++;
+        if (retryCount === 1) this.src = this.src.replace('.jpeg', '.jpg');
+        else if (retryCount === 2) this.src = this.src.replace('.jpg', '.png');
+      };
+
+      modalImg.src = activeGallery[currentIndex];
+      modalTitle.innerText = activeGalleryTitle;
+
+      if (activeGallery.length > 1) {
+        modalCounter.classList.remove('hidden');
+        modalCounter.innerText = `Photo ${currentIndex + 1} of ${activeGallery.length}`;
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+      } else {
+        modalCounter.classList.add('hidden');
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+      }
+    }
+
+    function prevImage() {
+      currentIndex = (currentIndex - 1 + activeGallery.length) % activeGallery.length;
+      updateModalDisplay();
+    }
+
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % activeGallery.length;
+      updateModalDisplay();
+    }
+
+    function rotateModalImage() {
+      currentRotation = (currentRotation + 90) % 360;
+      document.getElementById('modalImg').style.transform = `rotate(${currentRotation}deg)`;
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('certModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = 'auto';
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (document.getElementById('certModal').classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') prevImage();
+      if (e.key === 'ArrowRight') nextImage();
+    });
+  </script>
+</body>
+
+</html>
